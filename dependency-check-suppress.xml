@@ -9,4 +9,20 @@
     <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring\-boot\-devtools@.*$</packageUrl>
     <vulnerabilityName>CVE-2022-31691</vulnerabilityName>
   </suppress>
+  <suppress until="2027-06-30Z">
+    <notes><![CDATA[
+    DOMPurify 3.4.13, bundled in springdoc 3.1.1's swagger-ui 5.32.14. Every one of these needs a DOMPurify
+    option swagger-ui never sets (SAFE_FOR_TEMPLATES, IN_PLACE or the XHTML parser): its one call
+    sanitizes our own spec's markdown with only ADD_ATTR, FORBID_TAGS (style, form), FORBID_ATTR and
+    ALLOW_DATA_ATTR. No swagger-ui release bundles DOMPurify 3.5 yet. Revisit when springdoc ships one.
+    ]]></notes>
+    <packageUrl regex="true">^pkg:javascript/DOMPurify@3\.4\.13$</packageUrl>
+    <vulnerabilityName>CVE-2026-144292</vulnerabilityName>
+    <vulnerabilityName>CVE-2026-140391</vulnerabilityName>
+    <vulnerabilityName>CVE-2026-116802</vulnerabilityName>
+    <vulnerabilityName>CVE-2026-116803</vulnerabilityName>
+    <vulnerabilityName>CVE-2026-116804</vulnerabilityName>
+    <vulnerabilityName>CVE-2026-109344</vulnerabilityName>
+    <vulnerabilityName>CVE-2026-109345</vulnerabilityName>
+  </suppress>
 </suppressions>
